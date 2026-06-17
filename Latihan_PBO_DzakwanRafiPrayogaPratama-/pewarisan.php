@@ -1,44 +1,43 @@
 <?php
-
 require_once 'tiket.php';
 
+// =========================================================================
+// 1. CLASS TIKET REGULAR
+// =========================================================================
 class TiketRegular extends Tiket {
-    
     private $tipeAudio;
     private $lokasiBaris;
 
     public function __construct($id_tiket, $nama_film, $jadwal_tayang, $jumlah_kursi, $hargaDasarTiket, $tipeAudio, $lokasiBaris) {
-        
         parent::__construct($id_tiket, $nama_film, $jadwal_tayang, $jumlah_kursi, $hargaDasarTiket);
         $this->tipeAudio = $tipeAudio;
         $this->lokasiBaris = $lokasiBaris;
     }
 
-        public function hitungTotalHarga() {
-        return $this->hargaDasarTiket * $this->jumlah_kursi;
+    public function hitungTotalHarga() {
+        return $this->jumlah_kursi * $this->hargaDasarTiket;
     }
 
-    // Implementasi Method Abstrak: Menampilkan fasilitas standar
     public function tampilkanInfoFasilitas() {
         return "Fasilitas Regular: Kursi Standard, Audio: " . $this->tipeAudio . ", Baris: " . $this->lokasiBaris;
     }
 }
+
+// =========================================================================
+// 2. CLASS TIKET IMAX
+// =========================================================================
 class TiketIMAX extends Tiket {
-        private $kacamata3dId;
+    private $kacamata3dId;
     private $efekGerakFitur;
 
-
-    public function __construct($id_tiket, $nama_film, $jadwal_tayang, $jumlah_kursi, $hargaDasarTiket, $tipeAudio, $lokasiBaris, $kacamata3dId, $efekGerakFitur) {
-        
+    public function __construct($id_tiket, $nama_film, $jadwal_tayang, $jumlah_kursi, $hargaDasarTiket, $kacamata3dId, $efekGerakFitur) {
         parent::__construct($id_tiket, $nama_film, $jadwal_tayang, $jumlah_kursi, $hargaDasarTiket);
         $this->kacamata3dId = $kacamata3dId;
         $this->efekGerakFitur = $efekGerakFitur;
     }
 
-    
     public function hitungTotalHarga() {
-        $biayaTambahanIMAX = 25000;
-        return ($this->hargaDasarTiket + $biayaTambahanIMAX) * $this->jumlah_kursi;
+        return ($this->jumlah_kursi * $this->hargaDasarTiket) + 35000;
     }
 
     public function tampilkanInfoFasilitas() {
@@ -47,22 +46,21 @@ class TiketIMAX extends Tiket {
     }
 }
 
+// =========================================================================
+// 3. CLASS TIKET VELVET
+// =========================================================================
 class TiketVelvet extends Tiket {
-    
     private $bantalSelimutPack;
     private $layananButler;
 
-    
     public function __construct($id_tiket, $nama_film, $jadwal_tayang, $jumlah_kursi, $hargaDasarTiket, $bantalSelimutPack, $layananButler) {
         parent::__construct($id_tiket, $nama_film, $jadwal_tayang, $jumlah_kursi, $hargaDasarTiket);
         $this->bantalSelimutPack = $bantalSelimutPack;
         $this->layananButler = $layananButler;
     }
 
-    
     public function hitungTotalHarga() {
-        $biayaSurchargeVelvet = 50000;
-        return ($this->hargaDasarTiket + $biayaSurchargeVelvet) * $this->jumlah_kursi;
+        return ($this->jumlah_kursi * $this->hargaDasarTiket) * 1.50;
     }
 
     public function tampilkanInfoFasilitas() {
